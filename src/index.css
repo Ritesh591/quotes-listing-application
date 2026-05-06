@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-background-dark: #0f172a;
+  --color-surface-dark: #1e293b;
+  --color-border-dark: #334155;
+  --color-background-light: #f8fafc;
+  --color-surface-light: #ffffff;
+  --color-border-light: #e2e8f0;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --background: var(--color-background-light);
+    --surface: var(--color-surface-light);
+    --border: var(--color-border-light);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+  }
+
+  :root.dark {
+    --background: var(--color-background-dark);
+    --surface: var(--color-surface-dark);
+    --border: var(--color-border-dark);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  body {
+    @apply bg-[var(--background)] text-[var(--text-main)] transition-colors duration-300 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
